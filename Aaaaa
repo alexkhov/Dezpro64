@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Уничтожение насекомых и грызунов — 24/7</title>
+  <meta name="description" content="Профессиональное уничтожение тараканов, клопов, блох, муравьёв, крыс и мышей. Выезд в течение часа. Безопасно для людей и животных. Звоните!">
+  <meta name="keywords" content="уничтожение насекомых, дезинсекция, тараканы, клопы, блохи, муравьи, дератизация, крысы, мыши, выведение">
+  <meta property="og:title" content="Уничтожение насекомых и грызунов — 24/7">
+  <meta property="og:description" content="Быстро, безопасно, гарантированно. Выезд за 1 час.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://example.com/preview.jpg">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f6fff6;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+    header p {
+      font-size: 1.2em;
+    }
+    .icons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+    }
+    .icon-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin: 10px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s;
+      width: 150px;
+    }
+    .icon-card:hover {
+      transform: scale(1.05);
+    }
+    .icon-card img {
+      width: 80px;
+      height: 80px;
+    }
+    /* Модальное окно */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+    }
+    .modal-content img {
+      max-width: 100px;
+      margin-bottom: 10px;
+    }
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+    }
+    /* Кнопка WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25d366;
+      color: white;
+      border-radius: 50%;
+      padding: 15px;
+      font-size: 28px;
+      text-decoration: none;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      animation: pulse 1.5s infinite;
+      z-index: 1001;
+    }
+    @keyframes pulse {
+      0% {transform: scale(1);}
+      50% {transform: scale(1.1);}
+      100% {transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Уничтожение насекомых и грызунов</h1>
+  <p>Выезд за 1 час • Безопасно для людей и животных • Гарантия 100%</p>
+</header>
+
+<section class="icons">
+  <div class="icon-card" onclick="openModal('Тараканы', 'Тараканы разносят инфекции и вызывают аллергию. Мы используем безопасные препараты, уничтожающие их за один визит.', 'cockroach.jpg')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Cockroach.jpg" alt="Тараканы">
+    <p>Тараканы</p>
+  </div>
+  <div class="icon-card" onclick="openModal('Клопы', 'Клопы кусают ночью, вызывают зуд и бессонницу. Мы полностью очищаем помещение от клопов.', 'bedbug.jpg')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Bedbug.jpg" alt="Клопы">
+    <p>Клопы</p>
+  </div>
+  <div class="icon-card" onclick="openModal('Крысы', 'Крысы портят имущество и переносят опасные болезни. Мы быстро избавим ваш дом от грызунов.', 'rat.jpg')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Rat_in_field.jpg" alt="Крысы">
+    <p>Крысы</p>
+  </div>
+</section>
+
+<div class="modal" id="modal">
+  <span class="close" onclick="closeModal()">&times;</span>
+  <div class="modal-content" id="modalContent">
+  </div>
+</div>
+
+<a href="https://wa.me/79869868664" class="whatsapp-float" target="_blank">💬</a>
+
+<script>
+function openModal(title, text, img) {
+  const modal = document.getElementById('modal');
+  const content = document.getElementById('modalContent');
+  content.innerHTML = `
+    <img src="${img}" alt="${title}">
+    <h2>${title}</h2>
+    <p>${text}</p>
+    <a href="https://wa.me/79869868664" target="_blank" style="display:inline-block;margin-top:10px;padding:10px 20px;background:#25d366;color:white;border-radius:5px;text-decoration:none;">Вызвать мастера</a>
+  `;
+  modal.style.display = 'flex';
+}
+function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+window.onclick = function(event) {
+  const modal = document.getElementById('modal');
+  if (event.target == modal) {
+    closeModal();
+  }
+}
+</script>
+
+</body>
+</html>
